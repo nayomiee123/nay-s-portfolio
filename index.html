@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!--
+  HOW THIS SITE WORKS
+  index.html     = the words and structure
+  style.css      = the look
+  my-details.js  = YOUR projects, facts, links and photos. Edit this one most!
+  character.js   = Nay Nay, drawn with code
+  scenes.js      = the moving worlds
+  script.js      = connects everything: opening, menu, buttons, animation
+  game.js        = Pulse Rider, the surfing game
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Nay Nay, frontend developer</title>
+  <meta name="claude:search" content="A one-page animated portfolio in an original anime style. A character with long braids rides a glowing heartbeat line through a night city, then the page shows animated project scenes, a flight through a blood vessel, a fun fact deck, tools and a moving photo strip. Includes a small jumping game. Has a menu, a light and dark button and a motion pause.">
+  <!-- This line makes the site fit phone screens. Never leave it out. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nay Nay is a frontend developer who makes websites move.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="name-line" pathLength="1000" d="M-700 100H0V0L62 100V0V100H96L131 0L166 100H229V52L196 0L229 52L262 0L229 52V100H326V0L388 100V0V100H422L457 0L492 100H555V52L522 0L555 52L588 0L555 52V100H1300"/>
+      <!-- the same letters without the joining line, for the big solid name -->
+      <path id="name-wide" d="M0 100V0L62 100V0M96 100L131 0L166 100M110 70H152M196 0L229 52L262 0M229 52V100M326 100V0L388 100V0M422 100L457 0L492 100M436 70H478M522 0L555 52L588 0M555 52V100"/>
+      <path id="name-tall" d="M0 100V0L62 100V0M96 100L131 0L166 100M110 70H152M196 0L229 52L262 0M229 52V100M0 240V140L62 240V140M96 240L131 140L166 240M110 210H152M196 140L229 192L262 140M229 192V240"/>
+    </defs>
+  </svg>
+
+  <div id="intro" class="intro" role="dialog" aria-label="Welcome" hidden>
+    <svg class="intro-logo" viewBox="-20 -20 640 140" aria-hidden="true"><use href="#name-line"/></svg>
+    <div class="intro-words">
+      <p id="greet-japanese" class="greet-japanese" lang="ja">こんにちは</p>
+      <p id="greet-english">Konnichiwa!</p>
+      <button id="open-button" class="button">Enter <span lang="ja">入る</span></button>
+    </div>
+    <div class="slashes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <div id="site">
+    <div id="progress" class="progress" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="logo" href="#top">Nay Nay</a>
+      <button id="motion-button" class="icon-button" aria-label="Pause animations" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8.5 5v14M15.5 5v14"/><path class="play" d="M8 5l11 7-11 7z"/></svg>
+      </button>
+      <button id="theme-button" class="icon-button" aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/><path class="sun" d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></svg>
+      </button>
+      <button id="menu-button" class="icon-button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="bars"><i></i><i></i><i></i></span></button>
+    </header>
+
+    <nav id="menu" class="menu" aria-label="Main menu" hidden>
+      <a href="#about">Profile <span lang="ja">自己紹介</span></a>
+      <a href="#projects">Projects <span lang="ja">作品</span></a>
+      <a href="#facts">Did you know? <span lang="ja">豆知識</span></a>
+      <a href="#tools">Tools <span lang="ja">道具</span></a>
+      <a href="#photos">Photos <span lang="ja">写真</span></a>
+      <a href="#contact">Contact <span lang="ja">連絡</span></a>
+      <button class="play-game">Play <span lang="ja">遊ぶ</span></button>
+    </nav>
+
+    <main id="top">
+
+      
+      <section class="hero" id="hero">
+        <canvas id="sky" aria-hidden="true"></canvas>
+        <h1><span class="hidden-words">Nay Nay. Frontend developer.</span>
+          <svg class="hero-logo wide" viewBox="-20 -24 640 180" preserveAspectRatio="xMidYMin" aria-hidden="true"><g><use class="thread" href="#name-line"/><use class="ink" href="#name-wide"/><use class="fill" href="#name-wide"/><use class="pulse" href="#name-line"/></g></svg>
+          <svg class="hero-logo tall" viewBox="-30 -20 330 280" preserveAspectRatio="xMidYMin" aria-hidden="true"><use class="ink" href="#name-tall"/><use class="fill" href="#name-tall"/></svg>
+        </h1>
+        <canvas id="ride" role="img" aria-label="Original anime character Nay Nay, with long braids and a rose scarf, riding a hoverboard along a glowing heartbeat line through a city"></canvas>
+        <div class="hero-words">
+          <p class="role">Frontend developer</p>
+          <p>I build websites that feel alive.</p>
+          <div class="row"><a class="button" href="#projects">See my work</a><button class="button plain play-game">Play the game</button></div>
+        </div>
+      </section>
+
+      
+      <section id="about" class="about">
+        <div class="kanji" lang="ja" aria-hidden="true">参上</div>
+        <canvas id="portrait" role="img" aria-label="Close-up of Nay Nay, whose eyes follow your cursor"></canvas>
+        <div class="about-text">
+          <h2>Hi, I'm Nay Nay <span lang="ja">自己紹介</span></h2>
+          <p class="big">I'm a frontend developer. If a page just sits there, I'm not done with it.</p>
+          <p>I work with CSS, JavaScript and React. Some projects I build myself. On others I join a team and help bring the idea to life.</p>
+          <p>I love anime, and it shows: timing, mood, and one moment you remember. I'm also studying nursing, so I care about what happens to the person on the other side of the screen.</p>
+          <p class="hint">Tap her. She likes the attention.</p>
+        </div>
+      </section>
+
+      <section id="projects" class="projects">
+        <div class="wrap"><h2>Projects <span lang="ja">作品</span></h2></div>
+        <div id="main-projects"></div>
+      </section>
+
+      <section class="wrap team">
+        <h2>Projects I contributed to <span lang="ja">仲間</span></h2>
+        <ul id="contributions" class="contributions"></ul>
+      </section>
+
+      <section id="facts" class="facts">
+        <canvas id="vessel" role="img" aria-label="Flying through a blood vessel with red blood cells rushing past"></canvas>
+        <div class="wrap">
+          <h2>Did you know? <span lang="ja">豆知識</span></h2>
+          <div class="deck">
+            <article id="fact" class="fact" aria-live="polite"><p id="fact-top"></p><h3 id="fact-big"></h3><p id="fact-small"></p></article>
+            <button id="fact-button" class="button">Next fact</button>
+          </div>
+          <div class="speed">
+            <p><strong id="beats">72</strong> beats a minute</p>
+            <div id="heart-buttons" role="group" aria-label="Heart speed">
+              <button data-beats="55" aria-pressed="false">Asleep</button>
+              <button data-beats="72" aria-pressed="true">Resting</button>
+              <button data-beats="150" aria-pressed="false">Running</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools" class="tools">
+        <div class="wrap"><h2>Tools I use <span lang="ja">道具</span></h2></div>
+        <div class="band" data-way="-1"><p><b>CSS</b><b>CSS</b><b>CSS</b><b>CSS</b><b>CSS</b><b>CSS</b></p></div>
+        <div class="band rose" data-way="1"><p><b>JavaScript</b><b>JavaScript</b><b>JavaScript</b><b>JavaScript</b></p></div>
+        <div class="band" data-way="-1"><p><b>React</b><b>React</b><b>React</b><b>React</b><b>React</b></p></div>
+        <div class="wrap"><p class="also">Also in my bag: HTML, Canva, CapCut and WordPress. Learning now: Git.</p></div>
+      </section>
+
+      <section id="photos" class="photos">
+        <div class="wrap"><h2>Photos <span lang="ja">写真</span></h2></div>
+        <div id="gallery" class="gallery" tabindex="0" role="region" aria-label="Photo gallery. Drag or swipe to look around."></div>
+      </section>
+
+      <section id="contact" class="closing">
+        <canvas id="end-sky" aria-hidden="true"></canvas>
+        <canvas id="end-ride" role="img" aria-label="Nay Nay rides away in front of a giant moon"></canvas>
+        <div class="wrap closing-words">
+          <p id="bye-japanese" class="bye-japanese" lang="ja">またね</p>
+          <p id="bye-english">Mata ne! See you later.</p>
+          <div class="contact-box">
+            <h2>Build something with me <span lang="ja">連絡</span></h2>
+            <!-- script.js fills this list from my-details.js -->
+            <ul id="socials" class="socials"></ul>
+          </div>
+          <button class="button play-game">One more ride?</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="game" class="game" role="dialog" aria-label="Pulse Rider game" tabindex="-1" hidden>
+    <canvas id="game-canvas" aria-hidden="true"></canvas>
+    <div class="game-top">
+      <p><strong id="game-score">0</strong> points</p>
+      <p><strong id="game-beats">72</strong> beats</p>
+      <p id="game-lives" class="game-lives" role="img">♥♥♥</p>
+      <button id="game-close" class="icon-button" aria-label="Close the game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    </div>
+    <div id="game-card" class="game-card">
+      <h2 id="game-title">Pulse Rider</h2>
+      <p id="game-text"></p>
+      <button id="game-start" class="button">Start <span lang="ja">開始</span></button>
+    </div>
+  </div>
+
+  <script src="my-details.js"></script>
+  <script src="character.js"></script>
+  <script src="scenes.js"></script>
+  <script src="script.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
